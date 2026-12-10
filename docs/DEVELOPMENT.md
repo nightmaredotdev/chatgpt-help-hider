@@ -42,7 +42,7 @@ Edge uses the same steps.
 **Firefox**
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `src/manifest.json`.
-3. Temporary add-ons are removed when Firefox restarts. Standard Firefox only installs signed add-ons permanently, and no signed build exists yet. v1.0.2 adds the add-on ID that signing requires (see [Firefox add-on ID](#firefox-add-on-id)).
+3. Temporary add-ons are removed when Firefox restarts. Standard Firefox only installs signed add-ons permanently. The signed build is the one distributed through [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/) (see [Firefox add-on ID](#firefox-add-on-id)).
 
 If nothing is hidden in Firefox, check the extension's permissions in `about:addons` and make sure access to `chatgpt.com` is allowed. In MV3, Firefox lets users revoke site access per extension.
 
@@ -127,6 +127,8 @@ This is run on demand and isn't a project dependency. As of v1.0.3 it reports no
 
 - **Never change or remove it.** Firefox and AMO identify the add-on by this ID. A different ID would be treated as a separate add-on, and existing installs wouldn't receive updates.
 - Don't generate a new ID or replace it with an email-style ID.
+- The ID belongs to the approved Firefox Add-ons listing: https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/. v1.0.3 is the version listed there.
+- Firefox Add-ons only accepts an upload whose `version` is higher than every version uploaded before. Bump the version in all three files before each new upload.
 
 ### Manual checklist (live ChatGPT)
 

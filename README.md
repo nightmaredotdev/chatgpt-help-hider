@@ -2,7 +2,7 @@
 
 A small, standalone browser extension that hides the **"Help is available"** support notice that ChatGPT sometimes shows in its web interface.
 
-> **Status: v1.0.3.** CSS-only, with no runtime JavaScript. Manually tested on live ChatGPT in Chrome, Firefox, Edge and Firefox for Android (154.0). All 34 automated tests pass. Distributed through [GitHub Releases](https://github.com/nightmaredotdev/chatgpt-help-hider/releases) only; it isn't on any browser marketplace. v1.0.2 added a permanent Firefox add-on ID, which Mozilla Add-ons (AMO) requires. v1.0.3 declares Firefox for Android compatibility (Firefox for Android 142 or later). It has been manually tested on Firefox for Android 154.0. The extension's behaviour is the same as in v1.0.0.
+> **Status: v1.0.3.** CSS-only, with no runtime JavaScript. Manually tested on live ChatGPT in Chrome, Firefox, Edge and Firefox for Android (154.0). All 34 automated tests pass. Available on [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/) for Firefox and Firefox for Android, and as source through [GitHub Releases](https://github.com/nightmaredotdev/chatgpt-help-hider/releases) for Chrome and Edge. It isn't on the Chrome Web Store or Microsoft Edge Add-ons. v1.0.2 added a permanent Firefox add-on ID, which Mozilla Add-ons (AMO) requires. v1.0.3 declares Firefox for Android compatibility (Firefox for Android 142 or later). It has been manually tested on Firefox for Android 154.0. The extension's behaviour is the same as in v1.0.0.
 
 ## Purpose
 
@@ -61,7 +61,17 @@ Mozilla requires an ID for Manifest V3 extensions before they can be signed or s
 
 ## Installation
 
-The extension isn't published on the Chrome Web Store, Microsoft Edge Add-ons or Mozilla Add-ons. You install it from a local copy of the source. The steps below are for desktop browsers. There's no Firefox for Android installation path for end users yet.
+### Firefox and Firefox for Android
+
+Install the extension from Firefox Add-ons:
+
+**https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/**
+
+Open the page and click **Add to Firefox**. This works in desktop Firefox and in Firefox for Android. Firefox keeps the extension after restarts and installs new versions automatically.
+
+### Chrome and Edge
+
+The extension isn't published on the Chrome Web Store or Microsoft Edge Add-ons. In Chrome and Edge you install it from a local copy of the source.
 
 **1. Get the source**, in either of these ways:
 
@@ -81,18 +91,20 @@ You won't need a userscript manager or any other extension.
 
 The extension stays loaded across browser restarts as long as the `src/` directory stays where it is.
 
-*Firefox*
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…**.
-3. Select the `src/manifest.json` file.
-
-A temporary add-on is **removed when Firefox restarts**, and you'll need to repeat these steps after every restart. Standard Firefox only installs signed add-ons permanently, and this release doesn't include a signed add-on.
-
 *Edge*
 
 Follow the Chrome steps at `edge://extensions`: turn on **Developer mode**, click **Load unpacked**, and select the `src/` directory.
 
-**Updating.** Loaded extensions don't update automatically. To install a newer release:
+*Firefox (for development only)*
+
+To try the source in Firefox without the Firefox Add-ons version, load it as a temporary add-on:
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…**.
+3. Select the `src/manifest.json` file.
+
+A temporary add-on is **removed when Firefox restarts**. For everyday use, install it from Firefox Add-ons instead.
+
+**Updating.** If you installed from Firefox Add-ons, Firefox updates the extension automatically. Extensions loaded from source don't update automatically. To install a newer release:
 
 1. Download the new release.
 2. Replace the contents of your existing `src/` directory with the new release's `src/` directory.
@@ -119,13 +131,13 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development workflow, tes
 | M0        | Repository foundation and investigation       | Done |
 | M1        | Core extension (manifest, content stylesheet) | Done |
 | M2        | Dynamic UI handling and performance           | Done — CSS-only implementation; no JavaScript or MutationObserver required |
-| M3        | Cross-browser compatibility and packaging     | Partially done — Chrome, Firefox and Edge manually tested; permanent Firefox add-on ID added in v1.0.2; Firefox for Android compatibility declared in v1.0.3 (manually tested on Firefox for Android 154.0); marketplace submission not yet done |
+| M3        | Cross-browser compatibility and packaging     | Partially done — Chrome, Firefox and Edge manually tested; permanent Firefox add-on ID added in v1.0.2; Firefox for Android compatibility declared in v1.0.3 (manually tested on Firefox for Android 154.0); signed and listed on Firefox Add-ons; Chrome Web Store and Edge Add-ons packaging not done |
 | M4        | Testing and polish                            | Done — 34 automated tests pass, plus manual testing in Chrome, Firefox, Edge and Firefox for Android (154.0) |
-| M5        | Release preparation                           | Done for GitHub v1.0.0; browser marketplace distribution deferred |
+| M5        | Release preparation                           | Done — GitHub Releases, and v1.0.3 approved and listed on Firefox Add-ons; Chrome Web Store and Edge Add-ons distribution deferred |
 
 The milestones were planned before the target markup was known, on the assumption that dynamic content might need a JavaScript observer. The notice turned out to be identifiable with CSS alone, so M2's dynamic handling needed no separate work: a stylesheet handles notices that appear later, navigation and re-renders on its own, with nothing to observe or tune. The automated test suite planned for M4 was also built during M1.
 
-Marketplace distribution is deferred. v1.0.2 adds the permanent Firefox add-on ID needed for AMO. Firefox signing and store listings haven't been done yet.
+v1.0.3 is approved and listed on [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/), for desktop Firefox and Firefox for Android. Chrome Web Store and Microsoft Edge Add-ons distribution is deferred.
 
 ## License
 
