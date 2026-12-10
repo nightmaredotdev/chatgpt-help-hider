@@ -2,7 +2,7 @@
 
 A small, standalone browser extension that hides the **"Help is available"** support notice that ChatGPT sometimes shows in its web interface.
 
-> **Status: v1.0.3.** CSS-only, with no runtime JavaScript. Manually tested on live ChatGPT in Chrome, Firefox, Edge and Firefox for Android (154.0). All 34 automated tests pass. Available on [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/) for Firefox and Firefox for Android, and as source through [GitHub Releases](https://github.com/nightmaredotdev/chatgpt-help-hider/releases) for Chrome and Edge. It isn't on the Chrome Web Store or Microsoft Edge Add-ons. v1.0.2 added a permanent Firefox add-on ID, which Mozilla Add-ons (AMO) requires. v1.0.3 declares Firefox for Android compatibility (Firefox for Android 142 or later). It has been manually tested on Firefox for Android 154.0. The extension's behaviour is the same as in v1.0.0.
+> **Status: v1.0.3.** CSS-only, with no runtime JavaScript. Available on [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/) for desktop Firefox and Firefox for Android. For Chrome and Edge, install it from the source on [GitHub Releases](https://github.com/nightmaredotdev/chatgpt-help-hider/releases).
 
 ## Purpose
 
@@ -38,26 +38,12 @@ The rule matches the notice's outer wrapper only when its exact child structure 
 
 | Browser         | Platform                       | Status |
 | --------------- | ------------------------------ | ------ |
-| Mozilla Firefox | Manifest V3 (WebExtensions)    | Manually tested (loaded locally): notice hidden; stays hidden after reload and switching chats; rest of UI intact |
-| Google Chrome   | Manifest V3                    | Manually tested (loaded unpacked): notice hidden; rest of UI intact |
-| Microsoft Edge  | Manifest V3 (Chromium)         | Manually tested: confirmed working |
-| Firefox for Android | Manifest V3 (WebExtensions), Firefox for Android 142 or later | Manually tested on Firefox for Android 154.0 (loaded temporarily with `web-ext run`): notice hidden; stays hidden after reload and switching chats; messages and buttons visible and working; the phrase in an ordinary message stays visible; notice reappears when the extension is disabled |
+| Mozilla Firefox | Manifest V3 (WebExtensions)    | Manually tested; on Firefox Add-ons |
+| Firefox for Android | Manifest V3 (WebExtensions) | Manually tested (154.0); on Firefox Add-ons |
+| Google Chrome   | Manifest V3                    | Manually tested; install from source |
+| Microsoft Edge  | Manifest V3 (Chromium)         | Manually tested; install from source |
 
-All browsers share one manifest and one stylesheet.
-
-### Firefox for Android
-
-From v1.0.3, the manifest declares Firefox for Android support in `browser_specific_settings.gecko_android`, with a minimum version of 142.0. Without this key, AMO treats an extension as desktop-only. Version 142 is the first Firefox for Android that supports the `data_collection_permissions` declaration, and it also covers the CSS `:has()` selector the rule depends on (Firefox for Android 121). Desktop Firefox keeps its separate minimum of 128.0. It has been manually tested on Firefox for Android 154.0. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#firefox-for-android) for how to test it and what the test covered.
-
-### Firefox add-on ID
-
-Starting with v1.0.2, the manifest sets a permanent Firefox (Gecko) add-on ID in `browser_specific_settings.gecko.id`:
-
-```
-{5a921c4b-e146-45b7-b5f2-2632c0b29fc1}
-```
-
-Mozilla requires an ID for Manifest V3 extensions before they can be signed or submitted to AMO. Firefox uses it to identify the extension across updates, so it **must stay the same in every future release**. v1.0.0 and v1.0.1 didn't set an ID. Chrome and Edge ignore this key.
+All browsers share one manifest and one stylesheet. Minimum versions: Firefox 128, Firefox for Android 142, and Chrome or Edge 105 (for the CSS `:has()` selector).
 
 ## Installation
 
@@ -122,22 +108,7 @@ Then reload any open ChatGPT tabs.
 
 ## Development
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development workflow, tests, manual checklist and Git conventions. [docs/INVESTIGATION.md](docs/INVESTIGATION.md) records how the approach was chosen.
-
-## Project status
-
-| Milestone | Scope                                         | Status |
-| --------- | --------------------------------------------- | ------ |
-| M0        | Repository foundation and investigation       | Done |
-| M1        | Core extension (manifest, content stylesheet) | Done |
-| M2        | Dynamic UI handling and performance           | Done — CSS-only implementation; no JavaScript or MutationObserver required |
-| M3        | Cross-browser compatibility and packaging     | Partially done — Chrome, Firefox and Edge manually tested; permanent Firefox add-on ID added in v1.0.2; Firefox for Android compatibility declared in v1.0.3 (manually tested on Firefox for Android 154.0); signed and listed on Firefox Add-ons; Chrome Web Store and Edge Add-ons packaging not done |
-| M4        | Testing and polish                            | Done — 34 automated tests pass, plus manual testing in Chrome, Firefox, Edge and Firefox for Android (154.0) |
-| M5        | Release preparation                           | Done — GitHub Releases, and v1.0.3 approved and listed on Firefox Add-ons; Chrome Web Store and Edge Add-ons distribution deferred |
-
-The milestones were planned before the target markup was known, on the assumption that dynamic content might need a JavaScript observer. The notice turned out to be identifiable with CSS alone, so M2's dynamic handling needed no separate work: a stylesheet handles notices that appear later, navigation and re-renders on its own, with nothing to observe or tune. The automated test suite planned for M4 was also built during M1.
-
-v1.0.3 is approved and listed on [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chatgpt-help-hider/), for desktop Firefox and Firefox for Android. Chrome Web Store and Microsoft Edge Add-ons distribution is deferred.
+See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for what to do if the notice comes back, how to test, and how to release.
 
 ## License
 

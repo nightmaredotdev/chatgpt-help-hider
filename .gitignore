@@ -1,4 +1,4 @@
-# Dependencies (dev-only tooling, if any is added later)
+# Dev dependencies (jsdom, used by the tests)
 node_modules/
 
 # Build / packaging output
