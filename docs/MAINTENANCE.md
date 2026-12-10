@@ -44,6 +44,8 @@ ChatGPT probably changed the notice's markup, so the rule no longer matches. Not
 
 ## Testing
 
+GitHub runs `npm test` and the lint below on every push to `main` and every pull request (`.github/workflows/test.yml`; documentation-only changes are skipped).
+
 - `npm install`, then `npm test` (Node `^22.22.2 || ^24.15.0 || >=26`).
 - `npx --yes web-ext lint --source-dir src --no-config-discovery`: expect no errors and one warning, `KEY_FIREFOX_UNSUPPORTED_BY_MIN_VERSION`. It's because `data_collection_permissions` needs Firefox 140 while the minimum is 128, kept for Firefox 128 ESR. That's deliberate and harmless.
 - Firefox for Android, with the phone connected over ADB and **Remote debugging via USB** on in Firefox's settings:

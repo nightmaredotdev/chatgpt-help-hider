@@ -1,0 +1,35 @@
+name: Test
+
+# Runs on every push to main and every pull request, except when only documentation
+# changed; it can also be started from the Actions tab (Run workflow).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # Expect one warning, KEY_FIREFOX_UNSUPPORTED_BY_MIN_VERSION (see docs/MAINTENANCE.md).
+      - name: Lint the extension
+        run: npx --yes web-ext lint --source-dir src --no-config-discovery
